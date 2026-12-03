@@ -13,8 +13,17 @@
 	];
 
 	musnix = {
-		enable = true;
+		enable = false;
 	};
+
+	fonts.packages = with pkgs; [
+		# Maple Mono (Ligature TTF unhinted)
+		maple-mono.truetype
+		# Maple Mono NF (Ligature unhinted)
+		maple-mono.NF-unhinted
+		# Maple Mono NF CN (Ligature unhinted)
+		maple-mono.NF-CN-unhinted
+	];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 	nixpkgs.config = {
@@ -77,9 +86,9 @@
 		extraConfig.pipewire."92-low-latency" = {
 			"context.properties" = {
 				"default.clock.rate" = 48000;
-				"default.clock.quantum" = 256;
-				"default.clock.min-quantum" = 128;
-				"default.clock.max-quantum" = 512;
+				"default.clock.quantum" = 1024;
+				"default.clock.min-quantum" = 1024;
+				"default.clock.max-quantum" = 2048;
 			};
 		};
 

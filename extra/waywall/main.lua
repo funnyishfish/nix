@@ -63,13 +63,13 @@ return function(cfg, remaps)
 
     -- ==== TOOLS ====
     local is_ninb_running = function()
-    local handle = io.popen("/run/current-system/sw/bin/pgrep -f 'Ninjabrain-Bot.*\\.jar'")
+    local handle = io.popen("ps aux | grep '[n]injabrain-bot\\.jar'")
         local result = handle:read("*l")
         handle:close()
         return result ~= nil
     end
     local is_pacem_running = function()
-        local handle = io.popen("/run/current-system/sw/bin/pgrep -f '[p]aceman-tracker.*\\.jar'")
+        local handle = io.popen("ps aux | grep '[p]aceman-tracker.*\\.jar'")
         local result = handle:read("*l")
         handle:close()
         return result ~= nil

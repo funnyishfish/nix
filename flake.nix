@@ -19,6 +19,7 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		musnix.url = "github:musnix/musnix";
+		spicetify-nix.url = "github:Gerg-L/spicetify-nix";
 	};
 
 	outputs = {

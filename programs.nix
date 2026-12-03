@@ -2,6 +2,7 @@
 {
 	imports = [
 		inputs.nixcord.nixosModules.nixcord
+		inputs.spicetify-nix.nixosModules.default
 	];
 
 	users.users."funnyishfish".packages = with pkgs; [
@@ -43,9 +44,30 @@
 			jq
 			gimp
 			ninjabrain-bot
-			pulseaudio
 			waywall
+			deepfilternet
+			pulseaudio
+			ffmpeg
+			streamlink
+			deno
+			qpwgraph
+			kdePackages.kcolorchooser
+			python3
 		];
+
+	programs.spicetify =
+	let
+		spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+	in
+	{
+		enable = true;
+
+		enabledExtensions = with spicePkgs.extensions; [
+			adblock
+			hidePodcasts
+			shuffle # shuffle+ (special characters are sanitized out of extension names)
+		];
+	};
 
 	programs.obs-studio = {
 		enable = true;
@@ -53,6 +75,7 @@
 			cudaSupport = true;
 		};
 		plugins = with pkgs.obs-studio-plugins; [
+			obs-source-clone
 			obs-pipewire-audio-capture
 			obs-aitum-multistream
 		];
@@ -92,6 +115,7 @@
 
 	programs.steam = {
 		enable = true;
+		protontricks.enable = true;
 		package = pkgs.steam.override {
 			extraEnv = {
 				LD_AUDIT = "${

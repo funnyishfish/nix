@@ -28,6 +28,8 @@ in
 				account = {
 					uuid = "477c2271-d9eb-4b86-af87-42bee0647309";
 				};
+				files."screenshots".source =
+					config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Pictures/Minecraft";
 			};
 
 			instances.ranked = {
